@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-180237-A109-SquareLatticeFourCycleCountImpliesMinimumEdgeBoundary",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $N$, let $C$ be any cluster with $N$ vertices. Suppose that\n$$\nq_4(C)=\\left\\lfloor(\\sqrt{N}-1)^2\\right\\rfloor.\n$$\nMust every cluster $D$ with $N$ vertices satisfy $\\sigma(C)\\leq \\sigma(D)$?",
+          "title": "Minimum edge boundary from the four-cycle count in a square lattice",
+          "value": "The conjecture asks whether counting unit squares suffices to recognize minimum edge boundary among clusters of a given size."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，设 $C$ 是任意一个恰有 $N$ 个顶点的簇。若\n$$\nq_4(C)=\\left\\lfloor(\\sqrt{N}-1)^2\\right\\rfloor,\n$$\n则对每个恰有 $N$ 个顶点的簇 $D$，是否都有 $\\sigma(C)\\leq \\sigma(D)$？",
+          "title": "方格点阵簇的四环数与最小边界边数",
+          "value": "这个猜想询问，能否用单位格方形的数量判定一个簇的边界边数在同点数的簇中达到最小值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Silvia Rognone",
+          "Vincenzo Nicosia"
+        ],
+        "locator": "Section Four, subsection F, page fourteen, Equation Seven and the first conclusion immediately after it.",
+        "path": "README.md",
+        "prior_credit": "Silvia Rognone and Vincenzo Nicosia formulated the boundary minimization conjecture in their 2023 preprint.",
+        "revision": "950d75091da0466d9e82891d20eadc9ea321af45",
+        "sha256": "decfb4c1b99d2ed11f2cbeaf3055ef9e92bdd3109fc35a9fb66a91a4eddab91e"
+      },
+      "state": "preparing",
+      "target_digest": "2470e91abda522c0bd43321298c547e5922c1db3a8db1c2d3d3f055b1b1c2f31"
+    }
+  }
 }
