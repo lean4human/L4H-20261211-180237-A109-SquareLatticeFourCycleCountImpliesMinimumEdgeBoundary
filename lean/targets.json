@@ -24,6 +24,30 @@
           "value": "这个猜想询问，能否用单位格方形的数量判定一个簇的边界边数在同点数的簇中达到最小值。"
         }
       },
+      "review": {
+        "boundary_cases": "A singleton is connected by the zero-step path, has no four-cycles and has four boundary edges. Ties are permitted, including a comparison of the original cluster with itself.",
+        "correspondence": {
+          "conclusion": "The boundary edge count of the given cluster is at most that of every connected cluster of the same size, with equality allowed.",
+          "correspondence": "The square anchor identifies each simple four-cycle uniquely, and an outward step from the unique inside endpoint identifies each crossing edge uniquely.",
+          "definitions": "Page two fixes the four-neighbour square lattice, cluster configurations and surface as the number of crossing edges. Page fourteen counts simple four-cycles without a chosen start or orientation.",
+          "hypotheses": "The size is a positive integer. Both clusters are connected finite sets of that size, and the four-cycle equality is required for the given cluster.",
+          "reviewer": "site-review-1Sx6JyPNdsSrBx7PdZHoX-Ea_OV-IRc6eOxjf-_-720",
+          "scope": "The proposition formalizes the boundary conclusion after Equation Seven for the infinite four-neighbour square lattice. The adjacent mean first exit-time statement has a separate shape condition and a different quantity to compare.",
+          "source_statement": "The first conclusion after Equation Seven on page fourteen asks whether a cluster whose internal simple four-cycle count equals the stated floor has minimum surface at its size."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines all lattice and counting objects within the proposition. Source correspondence uses the lattice and surface definitions on page two and the cycle definition and conjecture on page fourteen.",
+        "domains": "Sizes are positive natural numbers and vertices are pairs of integers. The two cluster variables are finite connected sets in the same infinite lattice. The equation uses a real square root followed by an integer floor.",
+        "evidence": {
+          "audit_sha256": "b28cbe11e3303cf7650c4fcebe94dc6a0a0ce7846469ade4460af1a24944ce20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b077a58958a1aa3bc0836b7c6cced904b9bdaca23e3f26fe99cdbba2a83bc4c3"
+        },
+        "nonvacuity": "Every positive size admits a connected line segment. The stronger cycle hypothesis is also realized, for instance by a singleton and by the nine-vertex square with four unit squares.",
+        "preparer": "site-publication-950d75091da0466d9e82891d20eadc9ea321af45",
+        "reviewer": "site-review-1Sx6JyPNdsSrBx7PdZHoX-Ea_OV-IRc6eOxjf-_-720",
+        "source_sha256": "decfb4c1b99d2ed11f2cbeaf3055ef9e92bdd3109fc35a9fb66a91a4eddab91e",
+        "target_digest": "2470e91abda522c0bd43321298c547e5922c1db3a8db1c2d3d3f055b1b1c2f31"
+      },
       "source": {
         "authors": [
           "Silvia Rognone",
@@ -35,7 +59,7 @@
         "revision": "950d75091da0466d9e82891d20eadc9ea321af45",
         "sha256": "decfb4c1b99d2ed11f2cbeaf3055ef9e92bdd3109fc35a9fb66a91a4eddab91e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2470e91abda522c0bd43321298c547e5922c1db3a8db1c2d3d3f055b1b1c2f31"
     }
   }

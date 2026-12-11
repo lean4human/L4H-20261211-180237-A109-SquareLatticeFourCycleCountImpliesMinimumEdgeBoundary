@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work on the infinite square lattice $\\mathbb{Z}^2$. Two vertices are adjacent when their coordinates agree in one component and differ by one in the other.",
+      "id": "square-lattice",
+      "lean_fragment": "  let latticeSteps : Finset (ℤ × ℤ) := {(1, 0), (-1, 0), (0, 1), (0, -1)}\n  let shiftVertex (point direction : ℤ × ℤ) : ℤ × ℤ :=\n    (point.1 + direction.1, point.2 + direction.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cluster is a finite nonempty set of vertices connected by nearest-neighbour paths within the set.",
+      "id": "connected-clusters",
+      "lean_fragment": "  let connectedCluster (cluster : Finset (ℤ × ℤ)) : Prop :=\n    ∀ p ∈ cluster, ∀ q ∈ cluster,\n      Relation.ReflTransGen\n        (fun a b =>\n          a ∈ cluster ∧ b ∈ cluster ∧\n          ∃ direction ∈ latticeSteps, shiftVertex a direction = b) p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $N$, let $C$ be any cluster with $N$ vertices.",
+      "id": "positive-common-size",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n →\n    ∀ (cluster : Finset (ℤ × ℤ)), cluster.card = n → connectedCluster cluster →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $q_4(C)$ counts simple cycles of length four with all vertices in $C$, each counted once regardless of starting vertex or orientation. Each such cycle is the boundary of a unit lattice square.",
+      "id": "simple-four-cycles",
+      "lean_fragment": "  let fourCycleCount (cluster : Finset (ℤ × ℤ)) : ℕ :=\n    (cluster.filter (fun point =>\n      shiftVertex point (1, 0) ∈ cluster ∧\n      shiftVertex point (0, 1) ∈ cluster ∧\n      shiftVertex point (1, 1) ∈ cluster)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\sigma(C)$ counts undirected lattice edges with exactly one endpoint in $C$.",
+      "id": "edge-boundary",
+      "lean_fragment": "  let boundaryEdgeCount (cluster : Finset (ℤ × ℤ)) : ℕ :=\n    ((cluster.product latticeSteps).filter (fun edgeData =>\n      shiftVertex edgeData.1 edgeData.2 ∉ cluster)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that\n$$\nq_4(C)=\\left\\lfloor(\\sqrt{N}-1)^2\\right\\rfloor.\n$$",
+      "id": "equation-seven",
+      "lean_fragment": "      (fourCycleCount cluster : ℤ) = Int.floor ((Real.sqrt (n : ℝ) - 1) ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every cluster $D$ with $N$ vertices satisfy $\\sigma(C)\\leq \\sigma(D)$?",
+      "id": "minimum-at-fixed-size",
+      "lean_fragment": "      ∀ (competitor : Finset (ℤ × ℤ)),\n        competitor.card = n → connectedCluster competitor →\n        boundaryEdgeCount cluster ≤ boundaryEdgeCount competitor",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-950d75091da0466d9e82891d20eadc9ea321af45",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement represents clusters as finite connected sets of integer lattice points and asks whether the cycle count prescribed by the authors forces a minimum edge boundary at the same size.",
+      "credit": "Silvia Rognone and Vincenzo Nicosia posed the boundary minimization conjecture in the first version of their August 2023 preprint, in the first conclusion after Equation Seven on page fourteen.",
+      "motivation": "The authors ask whether the number of unit squares inside a cluster can certify that its edge boundary is as small as possible among clusters of the same size.",
+      "statement": "For each positive integer $N$, let $C$ be any cluster with $N$ vertices. Suppose that\n$$\nq_4(C)=\\left\\lfloor(\\sqrt{N}-1)^2\\right\\rfloor.\n$$\nMust every cluster $D$ with $N$ vertices satisfy $\\sigma(C)\\leq \\sigma(D)$?",
+      "title": "Minimum edge boundary from the four-cycle count in a square lattice"
+    },
+    "zh": {
+      "contribution": "形式化用整数格点的有限连通集合表示簇，询问当簇的简单四环数达到原文指定的数值时，其边界边数是否在同点数的簇中达到最小值。",
+      "credit": "Silvia Rognone 和 Vincenzo Nicosia 在二〇二三年八月的预印本第一版中提出了这一猜想，具体位置为第十四页第七式后的第一个结论。",
+      "motivation": "作者希望通过簇内单位格方形的数量，判断该簇的边界边数是否在顶点数相同的所有簇中达到最小值。",
+      "statement": "对每个正整数 $N$，设 $C$ 是任意一个恰有 $N$ 个顶点的簇。若\n$$\nq_4(C)=\\left\\lfloor(\\sqrt{N}-1)^2\\right\\rfloor,\n$$\n则对每个恰有 $N$ 个顶点的簇 $D$，是否都有 $\\sigma(C)\\leq \\sigma(D)$？",
+      "title": "方格点阵簇的四环数与最小边界边数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-180237-A109-SquareLatticeFourCycleCountImpliesMinimumEdgeBoundary",
+  "review_scope": {
+    "boundary_cases": "A singleton is connected by the zero-step path, has no four-cycles and has four boundary edges. Ties are permitted, including a comparison of the original cluster with itself.",
+    "correspondence": {
+      "conclusion": "The boundary edge count of the given cluster is at most that of every connected cluster of the same size, with equality allowed.",
+      "correspondence": "The square anchor identifies each simple four-cycle uniquely, and an outward step from the unique inside endpoint identifies each crossing edge uniquely.",
+      "definitions": "Page two fixes the four-neighbour square lattice, cluster configurations and surface as the number of crossing edges. Page fourteen counts simple four-cycles without a chosen start or orientation.",
+      "hypotheses": "The size is a positive integer. Both clusters are connected finite sets of that size, and the four-cycle equality is required for the given cluster.",
+      "reviewer": "site-review-1Sx6JyPNdsSrBx7PdZHoX-Ea_OV-IRc6eOxjf-_-720",
+      "scope": "The proposition formalizes the boundary conclusion after Equation Seven for the infinite four-neighbour square lattice. The adjacent mean first exit-time statement has a separate shape condition and a different quantity to compare.",
+      "source_statement": "The first conclusion after Equation Seven on page fourteen asks whether a cluster whose internal simple four-cycle count equals the stated floor has minimum surface at its size."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and defines all lattice and counting objects within the proposition. Source correspondence uses the lattice and surface definitions on page two and the cycle definition and conjecture on page fourteen.",
+    "domains": "Sizes are positive natural numbers and vertices are pairs of integers. The two cluster variables are finite connected sets in the same infinite lattice. The equation uses a real square root followed by an integer floor.",
+    "nonvacuity": "Every positive size admits a connected line segment. The stronger cycle hypothesis is also realized, for instance by a singleton and by the nine-vertex square with four unit squares.",
+    "preparer": "site-publication-950d75091da0466d9e82891d20eadc9ea321af45",
+    "reviewer": "site-review-1Sx6JyPNdsSrBx7PdZHoX-Ea_OV-IRc6eOxjf-_-720",
+    "source_sha256": "decfb4c1b99d2ed11f2cbeaf3055ef9e92bdd3109fc35a9fb66a91a4eddab91e",
+    "target_digest": "2470e91abda522c0bd43321298c547e5922c1db3a8db1c2d3d3f055b1b1c2f31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Silvia Rognone",
+      "Vincenzo Nicosia"
+    ],
+    "locator": "Section Four, subsection F, page fourteen, Equation Seven and the first conclusion immediately after it.",
+    "path": "README.md",
+    "prior_credit": "Silvia Rognone and Vincenzo Nicosia formulated the boundary minimization conjecture in their 2023 preprint.",
+    "revision": "950d75091da0466d9e82891d20eadc9ea321af45",
+    "sha256": "decfb4c1b99d2ed11f2cbeaf3055ef9e92bdd3109fc35a9fb66a91a4eddab91e"
+  },
+  "source_digest": "decfb4c1b99d2ed11f2cbeaf3055ef9e92bdd3109fc35a9fb66a91a4eddab91e",
+  "sources": {
+    "README.md": {
+      "sha256": "decfb4c1b99d2ed11f2cbeaf3055ef9e92bdd3109fc35a9fb66a91a4eddab91e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let latticeSteps : Finset (ℤ × ℤ) := {(1, 0), (-1, 0), (0, 1), (0, -1)}\n  let shiftVertex (point direction : ℤ × ℤ) : ℤ × ℤ :=\n    (point.1 + direction.1, point.2 + direction.2)\n  let connectedCluster (cluster : Finset (ℤ × ℤ)) : Prop :=\n    ∀ p ∈ cluster, ∀ q ∈ cluster,\n      Relation.ReflTransGen\n        (fun a b =>\n          a ∈ cluster ∧ b ∈ cluster ∧\n          ∃ direction ∈ latticeSteps, shiftVertex a direction = b) p q\n  let fourCycleCount (cluster : Finset (ℤ × ℤ)) : ℕ :=\n    (cluster.filter (fun point =>\n      shiftVertex point (1, 0) ∈ cluster ∧\n      shiftVertex point (0, 1) ∈ cluster ∧\n      shiftVertex point (1, 1) ∈ cluster)).card\n  let boundaryEdgeCount (cluster : Finset (ℤ × ℤ)) : ℕ :=\n    ((cluster.product latticeSteps).filter (fun edgeData =>\n      shiftVertex edgeData.1 edgeData.2 ∉ cluster)).card\n  ∀ (n : ℕ), 0 < n →\n    ∀ (cluster : Finset (ℤ × ℤ)), cluster.card = n → connectedCluster cluster →\n      (fourCycleCount cluster : ℤ) = Int.floor ((Real.sqrt (n : ℝ) - 1) ^ 2) →\n      ∀ (competitor : Finset (ℤ × ℤ)),\n        competitor.card = n → connectedCluster competitor →\n        boundaryEdgeCount cluster ≤ boundaryEdgeCount competitor\n",
+    "state": "preparing",
+    "target_digest": "2470e91abda522c0bd43321298c547e5922c1db3a8db1c2d3d3f055b1b1c2f31"
+  },
+  "target_id": "proposition"
+}
