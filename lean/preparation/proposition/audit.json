@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Coordinates can be zero or negative. Each site still has four distinct neighbours because the coordinates are unbounded integers.",
+      "clause": "square-lattice",
+      "conclusion": "These steps specify exactly the lattice edges that can connect vertices within a cluster or cross its boundary.",
+      "definitions": "The four coordinate displacements alter exactly one coordinate by one in absolute value. The function shiftVertex adds each displacement componentwise.",
+      "dependencies": "The integer pair and finite direction set use Mathlib and directly encode the adjacency described on page two.",
+      "hypotheses": "The fixed lattice is the ambient graph for both clusters and supplies the same four nearest neighbours at every site.",
+      "nonvacuity": "The origin and its four unit neighbours give a concrete instance of the ambient adjacency relation.",
+      "quantifiers": "Both coordinates of every point are arbitrary integers, so the ambient lattice extends in every direction.",
+      "scope_and_credit": "The four-neighbour square lattice on page fourteen follows the infinite lattice definition by Rognone and Nicosia on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the zero-step path is sufficient. The positive common cardinality excludes the empty set, for which the connectivity test alone would be vacuous.",
+      "clause": "connected-clusters",
+      "conclusion": "The support of each cluster is the set of points accessible through nearest-neighbour paths within the configuration.",
+      "definitions": "Finite sets of vertices represent cluster configurations. Each edge of the reflexive transitive closure has both endpoints in the set and uses one of the four lattice steps.",
+      "dependencies": "Mathlib supplies the reflexive transitive closure. The endpoints and direction predicate keep all intermediate vertices inside the cluster.",
+      "hypotheses": "A finite nonempty connected set can be realized as a maximal monochromatic cluster by assigning its complement a different colour.",
+      "nonvacuity": "Two horizontally adjacent vertices give a connected configuration with a nontrivial path in either direction.",
+      "quantifiers": "The closure is required for every pair of vertices in the set. The same predicate is imposed on the given cluster and on every competitor.",
+      "scope_and_credit": "The authors compare configurations of monochromatic free clusters. Congruent representatives give the same counts, so quantifying over finite sets yields the same comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size one is included. A singleton meets the connectivity requirement and has the least positive cardinality.",
+      "clause": "positive-common-size",
+      "conclusion": "The comparison is scoped to a single fixed common cardinality. The universally quantified size also permits nonsquare sizes.",
+      "definitions": "The authors define size by the number of vertices. Finset.card counts each vertex once and takes a natural-number value.",
+      "dependencies": "The size check uses the exact finite set cardinality. Its role is independent of the real square root used later in the implication.",
+      "hypotheses": "The leading positivity condition excludes zero, and the given cluster and every competitor have the same prescribed size.",
+      "nonvacuity": "For each positive size a nearest-neighbour line segment supplies an example of a connected set of that cardinality.",
+      "quantifiers": "The leading natural-number quantifier runs over every positive size, and the next quantifier runs over every finite set of that cardinality satisfying connectivity.",
+      "scope_and_credit": "Rognone and Nicosia fix the size of the given cluster on page fourteen. Their adjoining square exit-time clause adds a separate shape condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sets with fewer than four vertices contribute zero. A unit square touching another square shares at most some corners or edges while the anchors remain distinct.",
+      "clause": "simple-four-cycles",
+      "conclusion": "The resulting cardinality counts exactly the internal simple four-cycles after identifying the different starts and traversals of each cycle.",
+      "definitions": "A closed four-step nearest-neighbour cycle with distinct vertices traverses a unit square. Its unique lower-left vertex and the three explicit offsets recover its four vertices.",
+      "dependencies": "This count uses the four-neighbour unit geometry, the coordinate shift and finite set membership. It uses no walk probabilities.",
+      "hypotheses": "The filter requires the anchor and each of the other three corners to be members. Unit steps then supply all four internal edges.",
+      "nonvacuity": "The four corners of one unit square give one counted cycle. Its other corners cannot serve as additional lower-left anchors for the same square.",
+      "quantifiers": "The count ranges over all unit squares with all four vertices in the given set, with one anchor for each square.",
+      "scope_and_credit": "Rognone and Nicosia explicitly identify starts and orientations in the paragraph before Equation Seven. The anchor supplies a unique representative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has four boundary edges. Two different inside endpoints can contribute separate edges incident to the same outside point.",
+      "clause": "edge-boundary",
+      "conclusion": "The resulting natural number equals the authors' edge surface and is the quantity compared for the two clusters.",
+      "definitions": "An undirected boundary edge has a unique inside endpoint. The direction from that point to the outside endpoint uniquely identifies the edge.",
+      "dependencies": "The calculation uses the finite product with the four steps. Counting from the inside endpoint avoids double counting even when an outside point touches several cluster vertices.",
+      "hypotheses": "The filter requires the inside endpoint to come from the cluster and tests outside membership at the other endpoint.",
+      "nonvacuity": "The single-vertex case realizes a nonzero boundary count with four eligible step pairs, one for each direction.",
+      "quantifiers": "Every pair consisting of a vertex of the finite set and a lattice direction contributes exactly when the translated endpoint lies outside that set.",
+      "scope_and_credit": "The edge definition comes from page two and is restated as the number of one-step ways to leave the cluster on page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For size one the floor is zero. For size nine it is four, which agrees with the four unit squares in the three-by-three cluster.",
+      "clause": "equation-seven",
+      "conclusion": "The antecedent triggers the comparison of boundary counts with every connected cluster at the same size.",
+      "definitions": "The left side is the integer cast of the cycle count. The right side floors the square of the real square root minus one, with the subtraction inside the square.",
+      "dependencies": "The arithmetic uses Mathlib's real square root and integer floor, with the natural size cast to a real and the count cast to an integer.",
+      "hypotheses": "The exact equality is the premise of the implication. No arithmetic restriction is added to the positive size.",
+      "nonvacuity": "The singleton meets the equation and the connectivity conditions. Figure Seven also illustrates cycle counts at a nonsquare size.",
+      "quantifiers": "The equation is a hypothesis on each given cluster of the chosen positive size, and the competitor quantifier follows the implication.",
+      "scope_and_credit": "The floor formula is the authors' Equation Seven. Equation Eight specializes the cycle count to square clusters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-comparison yields equality. Distinct configurations with equal boundary counts also satisfy the weak inequality.",
+      "clause": "minimum-at-fixed-size",
+      "conclusion": "The boundary count of the given cluster is at most the boundary count of each competitor, expressing a minimum with ties permitted.",
+      "definitions": "The two sides of the inequality use the same boundary edge count from inside endpoints and outward lattice steps.",
+      "dependencies": "The conclusion uses the natural-number order on the two boundary counts and the two fixed-cardinality hypotheses.",
+      "hypotheses": "The proposition assumes a positive common size, connectivity of both sets and the Equation Seven count for the given cluster.",
+      "nonvacuity": "At size one the premise holds and the comparison is an equality for any two singleton clusters.",
+      "quantifiers": "The competitor ranges over every connected finite set of the given size. It may coincide with the given cluster, and no cycle count condition is placed on it.",
+      "scope_and_credit": "The first conclusion after Equation Seven states this implication. The same sentence introduces a separate square-cluster conjecture about mean first exit time.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b077a58958a1aa3bc0836b7c6cced904b9bdaca23e3f26fe99cdbba2a83bc4c3",
+  "repository": "lean4human/L4H-20261211-180237-A109-SquareLatticeFourCycleCountImpliesMinimumEdgeBoundary",
+  "reviewer_operation": "site-review-1Sx6JyPNdsSrBx7PdZHoX-Ea_OV-IRc6eOxjf-_-720",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the entire first implication introduced by Equation Seven on page fourteen and the lattice, cluster, surface and cycle definitions on pages two and fourteen. The given cluster has arbitrary positive size and the exact floor count, while every connected competitor shares that size. The conclusion compares edge boundaries by a weak inequality. The subsequent mean first exit-time clause and the square-specific count in Equation Eight are separately stated in the paper.",
+  "source_digest": "decfb4c1b99d2ed11f2cbeaf3055ef9e92bdd3109fc35a9fb66a91a4eddab91e",
+  "target_id": "proposition"
+}
